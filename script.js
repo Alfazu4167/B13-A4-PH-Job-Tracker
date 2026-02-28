@@ -30,8 +30,8 @@ function toggleStyle(tab) {
 
 
     const cards = [allCardsSection, interviewSection, rejectedSection]
-    
-    
+
+
     for (const card of cards) {
         card.classList.add('hidden')
 
@@ -40,11 +40,11 @@ function toggleStyle(tab) {
     noJobsSection.classList.add('hidden')
     if (tab === 'all') {
         allCardsSection.classList.remove('hidden')
-        
-        
+
+
         if (allCardsSection.children.length < 1) {
             noJobsSection.classList.remove('hidden')
-        }else{
+        } else {
             noJobsSection.classList.add('hidden')
         }
     }
@@ -61,7 +61,7 @@ function toggleStyle(tab) {
 
         if (rejectedSection.children.length < 1) {
             noJobsSection.classList.remove('hidden')
-        }else{
+        } else {
             noJobsSection.classList.add('hidden')
         }
 
@@ -79,11 +79,12 @@ document.getElementById('all-card-container')
     .addEventListener('click', function (event) {
 
         const card = event.target.closest('.card-container')
-        const jobStatus = card.querySelector(('.job-status'))
+        const jobStatus = card.querySelector('.job-status')
         const cardParent = card.parentNode;
 
         if (event.target.classList.contains('interview-btn')) {
             jobStatus.innerText = 'Interviewed'
+            jobStatus.classList.remove('bg-red-500', 'text-white')
             jobStatus.classList.add('bg-green-500', 'text-white')
             interviewSection.appendChild(card)
             calculateCount();
@@ -91,6 +92,7 @@ document.getElementById('all-card-container')
         }
         if (event.target.classList.contains('rejected-btn')) {
             jobStatus.innerText = 'Rejected'
+            jobStatus.classList.remove('bg-green-500', 'text-white')
             jobStatus.classList.add('bg-red-500', 'text-white')
             rejectedSection.appendChild(card);
             calculateCount();
@@ -120,9 +122,9 @@ function calculateCount() {
     rejectedCount.innerText = counts.rejected;
 
     availableJobs.innerText = counts[currentTab];
-    if(counts[currentTab] < 1){
+    if (counts[currentTab] < 1) {
         noJobsSection.classList.remove('hidden')
-    }else{
+    } else {
         noJobsSection.classList.add('hidden')
     }
 }
